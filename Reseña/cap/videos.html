@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Videos de ella</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+    :root{
+      --bg1:#ffd7e0;
+      --bg2:#ffc1d3;
+      --card:#fffaf8;
+      --accent:#ff6f91;
+      --shadow:rgba(0,0,0,0.12);
+    }
+    body{
+      margin:0;
+      font-family:'Poppins',sans-serif;
+      background:linear-gradient(135deg,var(--bg1),var(--bg2));
+      color:#333;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      overflow-x:hidden;
+    }
+    .bubbles{
+      position: fixed;
+      top: 0;left: 0;
+      width: 100%;height: 100%;
+      overflow: hidden;
+      z-index: -1;
+    }
+    .bubbles::before,.bubbles::after{
+      content: '';
+      position: absolute;
+      width: 200%;height: 200%;
+      background:
+        radial-gradient(circle, rgba(255,255,255,0.7) 8px, transparent 12px) 0 0/100px 100px,
+        radial-gradient(circle, rgba(255,255,255,0.3) 10px, transparent 14px) 50px 50px/140px 140px;
+      animation: floatBubbles 25s infinite linear;
+      opacity: .6;
+    }
+    .bubbles::after{
+      animation-duration: 35s;
+      opacity: .3;
+    }
+    @keyframes floatBubbles{
+      from{transform: translateY(0);}
+      to{transform: translateY(-60%);}
+    }
+    h1{
+      margin-top:60px;
+      text-align:center;
+      color:#222;
+    }
+    .videoBlock{
+      display:flex;
+      flex-wrap:wrap;
+      gap:20px;
+      align-items:center;
+      width:90%;
+      max-width:900px;
+      margin:20px 0;
+      opacity:0;
+      transform:translateY(20px);
+      transition: all .6s ease;
+    }
+    .videoBlock.show{
+      opacity:1;
+      transform:translateY(0);
+    }
+    .videoBlock video{
+      width:300px;
+      height:170px;
+      border-radius:14px;
+      box-shadow:0 6px 18px var(--shadow);
+    }
+    .videoBlock p{
+      flex:1;
+      font-size:16px;
+      color:#333;
+      margin:0;
+    }
+
+    /* 🔘 Botón de música */
+    #musicBtn{
+      position:fixed;
+      bottom:30px;
+      right:30px;
+      background:var(--accent);
+      color:white;
+      border:none;
+      border-radius:30px;
+      padding:12px 20px;
+      font-size:16px;
+      font-weight:600;
+      cursor:pointer;
+      box-shadow:0 4px 10px rgba(0,0,0,0.15);
+      transition:all .3s ease;
+      z-index:100;
+    }
+    #musicBtn:hover{
+      transform:scale(1.08);
+      background:#ff4f78;
+    }
+  </style>
+</head>
+<body>
+  <div class="bubbles"></div>
+  <h1>Mucho más hermosa cuando se arregla</h1>
+
+  <div class="videosContainer">
+    <div class="videoBlock">
+      <video src="../img/a1ac9854-16db-4050-8b93-d728c8514fb6.mp4" controls></video>
+      <p>Este es el primer video donde se ve tan linda arreglada.</p>
+    </div>
+    <div class="videoBlock">
+      <video src="../img/ad572e0f-6f03-469b-8ff8-656408db5ade.mp4" controls></video>
+      <p>Otro momento especial donde brilla su belleza.</p>
+    </div>
+    <div class="videoBlock">
+      <video src="../img/fb3e387d-0352-4523-808f-45ad57b86f6e.mp4" controls></video>
+      <p>Los mejores ojos😍.</p>
+    </div>
+  </div>
+
+  <!-- 🎵 Audio de fondo -->
+  <audio id="bgMusic" src="../img/Manuel Medrano - Una Y Otra Vez (Video Oficial) [QCnXrfd40k0].mp3" preload="auto" loop></audio>
+
+  
+  <script>
+    const blocks = document.querySelectorAll('.videoBlock');
+    function revealBlocks(){
+      const trigger = window.innerHeight*0.85;
+      blocks.forEach(block=>{
+        const rect = block.getBoundingClientRect();
+        if(rect.top<trigger){block.classList.add('show');}
+      });
+    }
+    window.addEventListener('scroll',revealBlocks);
+    window.addEventListener('load',revealBlocks);
+
+    const music = document.getElementById('bgMusic');
+    let musicStarted = false;
+    document.addEventListener('click', () => {
+      if (!musicStarted) {
+        music.play().catch(err => console.log('Autoplay bloqueado:', err));
+        musicStarted = true;
+      }
+    });
+  </script>
+</body>
+</html>

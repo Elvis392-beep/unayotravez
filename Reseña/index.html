@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pequeña reseña de nosotros</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+    :root{
+      --bg1:#ffd7e0;
+      --bg2:#ffc1d3;
+      --card:#fffaf8;
+      --accent:#ff6f91;
+      --shadow:rgba(0,0,0,0.12);
+    }
+    html,body{height:100%;margin:0;font-family:'Poppins',sans-serif;background:linear-gradient(135deg,var(--bg1),var(--bg2));display:flex;align-items:center;justify-content:center;overflow:hidden;}
+
+    .stage{
+      width:90vw;
+      max-width:980px;
+      height:80vh;
+      background:linear-gradient(180deg,rgba(255,255,255,0.9),var(--card));
+      border-radius:18px;
+      box-shadow:0 12px 30px var(--shadow);
+      position:relative;
+      padding:28px;
+      box-sizing:border-box;
+      overflow:hidden;
+    }
+    .content{width:100%;height:100%;display:flex;align-items:center;justify-content:center;position:relative;}
+    .navBtn{position:absolute;top:50%;transform:translateY(-50%);width:56px;height:56px;border-radius:50%;border:none;background:rgba(255,255,255,0.85);box-shadow:0 6px 18px rgba(0,0,0,0.12);cursor:pointer;font-size:22px;display:flex;align-items:center;justify-content:center;}
+    .navBtn.left{left:16px;}
+    .navBtn.right{right:16px;}
+    .slide{width:100%;height:100%;position:absolute;left:0;top:0;display:grid;place-items:center;padding:40px;box-sizing:border-box;opacity:0;pointer-events:none;transform:translateX(20px);transition:all .45s cubic-bezier(.2,.8,.2,1);}
+    .slide.active{opacity:1;pointer-events:auto;transform:none;}
+    h1.title{margin:0;font-size:30px;color:#222;font-weight:700;letter-spacing:0.6px;text-align:center;}
+    p.lead{max-width:800px;text-align:center;color:#333;margin-top:12px;line-height:1.5;}
+    .topics{display:flex;flex-direction:column;gap:12px;align-items:center;}
+    .topicItem{background:rgba(255,255,255,0.95);padding:12px 18px;border-radius:12px;min-width:280px;box-shadow:0 6px 14px rgba(0,0,0,0.06);}
+    .topicItem span{font-weight:600;color:var(--accent);}
+    .agradecimiento{display:flex;gap:20px;align-items:center;flex-wrap:wrap;justify-content:center;}
+    .agradecimiento .foto{width:220px;height:220px;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,0.08);}
+    .agradecimiento img{width:100%;height:100%;object-fit:cover;}
+    .agradecimiento .texto{max-width:520px;background:rgba(255,255,255,0.9);padding:18px;border-radius:12px;}
+    .timeline{display:flex;flex-direction:column;gap:12px;align-items:flex-start;max-width:700px;width:100%;}
+    .block{width:100%;background:#fff;padding:14px;border-radius:12px;box-shadow:0 6px 14px rgba(0,0,0,0.04);opacity:0;transform:translateX(-30px);transition:all .45s cubic-bezier(.2,.8,.2,1);display:flex;gap:12px;align-items:center;}
+    .block.show{opacity:1;transform:none;}
+    .block .thumb{width:82px;height:82px;border-radius:10px;overflow:hidden;}
+    .block .thumb img{width:100%;height:100%;object-fit:cover;}
+    .block .txt{font-size:15px;color:#333;}
+    .specials{display:flex;flex-direction:column;gap:18px;align-items:center;}
+    .specials .box{background:rgba(255,255,255,0.95);padding:16px;border-radius:12px;max-width:720px;}
+
+    /* Galería final como collage */
+    .galleryWrap{position: relative;width: 100%;height: 130%;display: flex;align-items: flex-end;justify-content: flex-start;overflow: visible;padding-left: 60px;padding-bottom: 40px;}
+    .collageArea{position: relative;width: 100%;height: 110%;}
+    .imgItem{position: absolute;width: 110px;height: 110px;border-radius: 16px;overflow: hidden;box-shadow: 0 8px 18px rgba(0,0,0,0.12);opacity: 0;transform: scale(0.6);transition: all 1s ease;}
+    .imgItem img{width:100%;height:100%;object-fit:cover;}
+
+    @media (max-width:640px){.stage{height:88vh;padding:18px;border-radius:14px;}.navBtn{width:46px;height:46px;}.agradecimiento .foto{width:160px;height:160px;}.block .thumb{width:64px;height:64px;}}
+
+    /* 🌈 Fondo tipo burbujas animadas */
+    .bubbles{position: fixed;top: 0;left: 0;width: 100%;height: 100%;overflow: hidden;z-index: -1;}
+    .bubbles::before,.bubbles::after{content: '';position: absolute;width: 200%;height: 200%;background:radial-gradient(circle, rgba(255,255,255,0.7) 8px, transparent 12px) 0 0/100px 100px,radial-gradient(circle, rgba(255,255,255,0.3) 10px, transparent 14px) 50px 50px/140px 140px;animation: floatBubbles 25s infinite linear;opacity: .6;}
+    .bubbles::after{animation-duration: 35s;opacity: .3;}
+    @keyframes floatBubbles{from{transform: translateY(0);}to{transform: translateY(-60%);}}
+
+    /* 🔘 Botón "Me vas a matar por esto" */
+    #killBtn{position: fixed;top: 12px;right: 12px;padding: 10px 16px;background: #ff6f91;color: white;border: none;border-radius: 10px;font-weight: 600;cursor: pointer;z-index: 1000;box-shadow: 0 4px 10px rgba(0,0,0,0.25);}
+    #killBtn:hover{background:#ff3d6f;}
+  </style>
+</head>
+<body>
+  <!-- 🔘 Botón y burbujas -->
+  <button id="killBtn">Me vas a matar por esto</button>
+  <div class="bubbles"></div>
+
+  <!-- 🎵 Música de fondo (corregida y funcional) -->
+  <audio id="bgMusic" src="img/Manuel Medrano - Donde Nadie Pueda Ir [dR-T5nnkjvQ].mp3" loop></audio>
+
+  <script>
+    const bgMusic = document.getElementById('bgMusic');
+    let started = false;
+    document.addEventListener('click', () => {
+      if (!started) {
+        bgMusic.play().catch(err => console.log('Autoplay bloqueado:', err));
+        started = true;
+      }
+    });
+  </script>
+
+  <div class="stage" id="stage">
+    <button class="navBtn left" id="prev">◀</button>
+    <button class="navBtn right" id="next">▶</button>
+
+    <div class="content">
+      <!-- Portada -->
+      <section class="slide active" data-index="0" id="s0">
+        <div>
+          <h1 class="title">Una Pequeña Presentacion De Lo que mas amo </h1>
+          <p class="lead">(Espero aunque sea mi besito virtual)</p>
+          <div style="margin-top:18px;display:flex;gap:12px;justify-content:center;">
+            <div style="width:120px;height:120px;border-radius:14px;overflow:hidden;box-shadow:0 10px 25px rgba(0,0,0,0.08)">
+              <img id="coverPhoto" src="img/IMG_3514.PNG" style="width:100%;height:100%;object-fit:cover">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Temas -->
+      <section class="slide" data-index="1" id="s1">
+        <div>
+          <h1 class="title">Temas</h1>
+          <div class="topics" style="margin-top:18px">
+            <div class="topicItem">1. <span>Agradecimiento</span></div>
+            <div class="topicItem">2. <span>¿Cómo te conocí?</span></div>
+            <div class="topicItem">3. <span>¿Por qué contigo?</span></div>
+            <div class="topicItem">4. <span>Perdón</span></div>
+            <div class="topicItem">5. <span>¿Para toda la vida?</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Agradecimiento -->
+      <section class="slide" data-index="2" id="s2">
+        <div class="agradecimiento">
+          <div class="foto"><img src="img/f40a1f2b-d788-4355-944f-509639d1795f.jpg"></div>
+          <div class="texto">
+            <h2 style="margin:0;color:var(--accent)">Agradecimiento</h2>
+            <p>Amor, te quiero agradecer por el simple hecho de aguantarme todos los días, y es algo que agradezco de todo corazon, aunque en las llamadas no hablemos tanto o a veces ni hablamos, pero creeme que con el solo verte, mi dia se alegra por completo 
+              porque tu eras la pieza que le faltaba a mi corazon para transmitir alegria a todo mi cuerpo, y te alo AGRADEZCO de todo corazon por siempre estar aqui conmigo, por apoyarme en todo. Gracias de verdad gracias por cada momento
+              por cada mensaje, por cada foto, por cada beso, por cada abrazo, porque son esas pequeñas cosas que me hacen sentir completo, TE AMOO.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cómo te conocí -->
+      <section class="slide" data-index="3" id="s3">
+        <div style="width:100%;max-width:820px">
+          <h1 class="title">¿Cómo te conocí?</h1>
+          <p class="lead">Le agradezco tanto a Andy, por haberme agregado a una llamada donde estabas tu, porque le dije que me enamoré de ti, y hizo la mejor decision de su vida en 23/12/2024, que fue presentarme a Ayleen mi futura esposa... Y si, sonara un poco loco llamarte asi "mi futura esposa" pero si lo seras, porque no seria nada de mi, sin ti, TE AMO DE AQUI AL MAS ALLA MY HEART 💘</p>
+          <div class="timeline" id="timeline" style="margin-top:18px"></div>
+        </div>
+      </section>
+
+      <!-- Por qué contigo -->
+      <section class="slide" data-index="4" id="s4">
+        <div class="specials">
+          <h1 class="title">¿Por qué contigo?</h1>
+          <div class="box">
+            <p>Porque contigo aprendí lo que realmente significa amar sin miedo. Porque a tu lado todo se siente más tranquilo, más real y más bonito. Eres mi lugar seguro, mi motivo para sonreír incluso en los días difíciles. No necesito buscar más razones, simplemente contigo todo encaja, todo tiene sentido. Eres la persona con la que quiero compartir cada amanecer, cada locura y cada sueño, porque contigo la vida se siente completa.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Perdón -->
+      <section class="slide" data-index="5" id="s5">
+        <div class="specials">
+          <h1 class="title">DIsculpame</h1>
+          <div class="box">
+            <p>De todo corazon disculpame, disculpame por si en algun momento te hice sentir insuficiente, sabiendo que mi vida al lado de la tuya tiene color, y pues siempre le he pedido a Dios que me mande a la mujer ideal, y lo hizo real, porque te tengo a mi lado, y si no te valoro no me lo perdonaria ni yo mismo, disculpame por si algun momento no recibiste un buen trato de mi parte, DISCULPAME POR TODO LO MALO QUE HE COMETIDO HACIA A TI...</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Para toda la vida -->
+      <section class="slide" data-index="6" id="s6">
+        <div class="specials">
+          <h1 class="title">¿Para toda la vida?</h1>
+          <div class="box">
+            <p>Es la pregunta que todos los dias me cuestiono y todos los dias la repondo con la misma firmeza. Nos alejamos dos veces y volvimos a estar, es imposible que nuestro amor se vaya a acabar, pero no quisiera que se haga costumbre, porque para siempre te voy amar. Y se que pasa lo mismo contigo, porque todos los dias me los dices y algo que lo afirmo con tus lindas acciones, yo se que sera para toda la vida. 
+              Porque lo que Dios une en paz el hombre no lo puede romper.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Collage final -->
+      <section class="slide" data-index="7" id="s7">
+        <div class="galleryWrap">
+          <div class="collageArea" id="collageArea"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const slides = [...document.querySelectorAll('.slide')];
+    let index = 0;
+    const prevBtn = document.getElementById('prev');
+    const nextBtn = document.getElementById('next');
+
+    function showSlide(i){
+      slides.forEach(s=>s.classList.remove('active'));
+      index = (i+slides.length)%slides.length;
+      const current = slides[index];
+      current.classList.add('active');
+      if(current.id==='s3') resetTimelineProgress();
+      if(current.id==='s7') initCollage();
+    }
+
+    prevBtn.onclick=()=>{if(slides[index].id==='s3'&&hideLastTimelineBlock())return;showSlide(index-1);}
+    nextBtn.onclick=()=>{if(slides[index].id==='s3'&&showNextTimelineBlock())return;showSlide(index+1);}
+    window.onkeydown=e=>{if(e.key==='ArrowLeft')prevBtn.click();if(e.key==='ArrowRight')nextBtn.click();}
+
+    const timelineData=[
+      {text:'Recordando la primera foto que recibi , y quedé hipnotizado por tu belleza',img:'img/5561e0dd-7acc-4d9f-a0a4-2bd69cdf6f6e.jpg'},
+      {text:'La primera llamada en la que dormimos juntos, que desde ese dia, sentí que tu eras mi complemento ',img:'img/IMG_1652.PNG'},
+      {text:'Amando cada locura tuya porque es asi como me enamoras cada dia mas.',img:'img/d3e9518e-a3be-4b3e-ae8d-a417bb7fcba6.jpg'},
+    ];
+
+    const timelineEl=document.getElementById('timeline');
+    let timelineIndex=-1;
+    function buildTimeline(){timelineEl.innerHTML='';timelineData.forEach((b,idx)=>{const div=document.createElement('div');div.className='block';div.dataset.idx=idx;div.innerHTML=`<div class="thumb"><img src="${b.img}"></div><div class="txt">${b.text}</div>`;timelineEl.appendChild(div);});}
+    function showNextTimelineBlock(){if(timelineIndex+1>=timelineData.length)return false;timelineIndex++;timelineEl.querySelectorAll('.block')[timelineIndex].classList.add('show');return true;}
+    function hideLastTimelineBlock(){if(timelineIndex<0)return false;timelineEl.querySelectorAll('.block')[timelineIndex].classList.remove('show');timelineIndex--;return true;}
+    function resetTimelineProgress(){timelineIndex=-1;timelineEl.querySelectorAll('.block').forEach(b=>b.classList.remove('show'));}
+
+    buildTimeline();
+
+    const collageImages=[
+         'img/0b200831-750c-4288-ab68-21b92e86d52f.jpg',
+'img/0dc1f2b8-3193-4820-83fb-a2040ed6bc0b.jpg',
+'img/0f0ed8de-1b95-4191-9b4d-2708207e7bb9.jpg',
+'img/1cda6f12-e20f-413c-b9dd-11c46a7cd30c.jpg',
+'img/1d66c25b-f42a-412d-af48-2bc7378e62e0.jpg',
+'img/1ec9b32b-9313-421e-b65c-e6b3124d934f.jpg',
+'img/2e56f210-b92b-4fb1-b32e-f92c9fa35f8e.jpg',
+'img/5b396b58-0c79-4e25-97b9-53a426322888.jpg',
+'img/5f0e86eb-01a6-46aa-a252-4f336d896bcc.jpg',
+'img/6a317c0b-d010-48cf-a54a-dcfe7ca9cbe5.jpg',
+'img/7ad7f50f-788a-4c19-be43-5a6dce751491.jpg',
+'img/7cfffe16-60a2-4de1-84e7-7aad6449ef10.jpg',
+'img/7e6dc2dd-c22b-43cb-b0c8-4ecc07280df4.jpg',
+'img/7e93428a-6043-4889-9352-658b2af1106d.jpg',
+'img/7fb62b07-c22f-40ea-8d16-d17ab511819d.jpg',
+'img/0b200831-750c-4288-ab68-21b92e86d52f.jpg',
+'img/0dc1f2b8-3193-4820-83fb-a2040ed6bc0b.jpg',
+'img/0f0ed8de-1b95-4191-9b4d-2708207e7bb9.jpg',
+'img/1cda6f12-e20f-413c-b9dd-11c46a7cd30c.jpg',
+'img/1d66c25b-f42a-412d-af48-2bc7378e62e0.jpg',
+'img/1ec9b32b-9313-421e-b65c-e6b3124d934f.jpg',
+'img/2e56f210-b92b-4fb1-b32e-f92c9fa35f8e.jpg',
+'img/5b396b58-0c79-4e25-97b9-53a426322888.jpg',
+'img/5f0e86eb-01a6-46aa-a252-4f336d896bcc.jpg',
+'img/6a317c0b-d010-48cf-a54a-dcfe7ca9cbe5.jpg',
+'img/7ad7f50f-788a-4c19-be43-5a6dce751491.jpg',
+'img/7cfffe16-60a2-4de1-84e7-7aad6449ef10.jpg',
+'img/7e6dc2dd-c22b-43cb-b0c8-4ecc07280df4.jpg',
+'img/7e93428a-6043-4889-9352-658b2af1106d.jpg',
+'img/7fb62b07-c22f-40ea-8d16-d17ab511819d.jpg',
+'img/0b200831-750c-4288-ab68-21b92e86d52f.jpg',
+'img/0dc1f2b8-3193-4820-83fb-a2040ed6bc0b.jpg',
+'img/0f0ed8de-1b95-4191-9b4d-2708207e7bb9.jpg',
+'img/1cda6f12-e20f-413c-b9dd-11c46a7cd30c.jpg',
+'img/1d66c25b-f42a-412d-af48-2bc7378e62e0.jpg',
+'img/1ec9b32b-9313-421e-b65c-e6b3124d934f.jpg',
+'img/2e56f210-b92b-4fb1-b32e-f92c9fa35f8e.jpg',
+'img/5b396b58-0c79-4e25-97b9-53a426322888.jpg',
+'img/5f0e86eb-01a6-46aa-a252-4f336d896bcc.jpg',
+'img/6a317c0b-d010-48cf-a54a-dcfe7ca9cbe5.jpg',
+'img/7ad7f50f-788a-4c19-be43-5a6dce751491.jpg',
+'img/7cfffe16-60a2-4de1-84e7-7aad6449ef10.jpg',
+'img/7e6dc2dd-c22b-43cb-b0c8-4ecc07280df4.jpg',
+'img/7e93428a-6043-4889-9352-658b2af1106d.jpg',
+'img/7fb62b07-c22f-40ea-8d16-d17ab511819d.jpg',
+
+    ];
+
+    function initCollage(){
+      const area=document.getElementById('collageArea');
+      if(area.dataset.loaded)return;
+      area.dataset.loaded=true;
+      collageImages.forEach((src,i)=>{
+        const img=document.createElement('div');
+        img.className='imgItem';
+        img.innerHTML=`<img src="${src}">`;
+        const x= (Math.random()*70)+5;
+        const y= (Math.random()*60)+5;
+        const rot= (Math.random()*30)-15;
+        img.style.left=`${x}%`;
+        img.style.bottom=`${y}%`;
+        img.style.transform=`rotate(${rot}deg) scale(0.6)`;
+        area.appendChild(img);
+        setTimeout(()=>{
+          img.style.opacity='1';
+          img.style.transform=`rotate(${rot}deg) scale(1)`;
+        },i*400);
+      });
+      
+    }
+
+    // Botón "Me vas a matar por esto"
+     document.getElementById('killBtn').onclick=()=>{window.location.href='cap/cap.html';}
+  </script>
+</body>
+</html>

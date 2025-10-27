@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tus dormidas más normales</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+    :root{
+      --bg1:#ffd7e0;
+      --bg2:#ffc1d3;
+      --card:#fffaf8;
+      --accent:#ff6f91;
+      --shadow:rgba(0,0,0,0.12);
+    }
+    html,body{
+      height:100%;
+      margin:0;
+      font-family:'Poppins',sans-serif;
+      background:linear-gradient(135deg,var(--bg1),var(--bg2));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+    }
+
+    .stage{
+      width:90vw;
+      max-width:980px;
+      height:80vh;
+      background:linear-gradient(180deg,rgba(255,255,255,0.9),var(--card));
+      border-radius:18px;
+      box-shadow:0 12px 30px var(--shadow);
+      position:relative;
+      padding:28px;
+      box-sizing:border-box;
+      overflow:hidden;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .galleryImg{
+      position:absolute;
+      max-width:80%;
+      max-height:80%;
+      border-radius:18px;
+      box-shadow:0 8px 18px rgba(0,0,0,0.12);
+      opacity:0;
+      transition: opacity 0.6s ease;
+    }
+    .galleryImg.active{opacity:1;}
+
+    .navBtn{
+      position:absolute;
+      top:50%;
+      transform:translateY(-50%);
+      width:56px;
+      height:56px;
+      border-radius:50%;
+      border:none;
+      background:rgba(255,255,255,0.85);
+      box-shadow:0 6px 18px rgba(0,0,0,0.12);
+      cursor:pointer;
+      font-size:22px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .navBtn.left{left:16px;}
+    .navBtn.right{right:16px;}
+
+    .bubbles{
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: -1;
+    }
+    .bubbles::before,.bubbles::after{
+      content: '';
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      background:
+        radial-gradient(circle, rgba(255,255,255,0.7) 8px, transparent 12px) 0 0/100px 100px,
+        radial-gradient(circle, rgba(255,255,255,0.3) 10px, transparent 14px) 50px 50px/140px 140px;
+      animation: floatBubbles 25s infinite linear;
+      opacity: .6;
+    }
+    .bubbles::after{animation-duration: 35s;opacity: .3;}
+    @keyframes floatBubbles{from{transform: translateY(0);}to{transform: translateY(-60%);} }
+
+    #videosBtn{
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      padding: 10px 16px;
+      background: #ff6f91;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      z-index: 1000;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+    }
+    #videosBtn:hover{background:#ff3d6f;}
+  </style>
+</head>
+<body>
+  <button id="videosBtn">Mucho más hermosa cuando se arregla</button>
+  <div class="bubbles"></div>
+
+  <div class="stage">
+    <button class="navBtn left" id="prev">◀</button>
+    <button class="navBtn right" id="next">▶</button>
+
+    <!-- Imágenes del carrusel -->
+    <img class="galleryImg active" src="../img/IMG_4002.jpg" alt="Dormida 1">
+    <img class="galleryImg" src="../img/WhatsApp Image 2025-10-24 at 1.14.06 AM.jpeg" alt="Dormida 2">
+    <img class="galleryImg" src="../img/WhatsApp Image 2025-10-25 at 6.09.47 AM.jpeg" alt="Dormida 3">
+    <img class="galleryImg" src="../img/WhatsApp Image 2025-10-26 at 2.57.25 PM.jpeg" alt="Dormida 4">
+    <img class="galleryImg" src="../img/WhatsApp Image 2025-10-26 at 3.22.02 PM.jpeg" alt="Dormida 5"> 
+    <img class="galleryImg" src="../img/IMG_4004.jpg" alt="Dormida 6">
+    <img class="galleryImg" src="../img/IMG_4195.jpg" alt="Dormida 7">
+  </div>
+
+  <!-- 🎵 Música de fondo -->
+  <audio id="bgMusic" src="../img/Gilberto Santa Rosa - Ella (Cover Audio) ft. Guaco [7L2RnzA-xLI].mp3" preload="auto" loop></audio>
+
+  <script>
+    const images = [...document.querySelectorAll('.galleryImg')];
+    let current = 0;
+
+    function showImage(i){
+      images.forEach(img => img.classList.remove('active'));
+      current = (i + images.length) % images.length;
+      images[current].classList.add('active');
+    }
+
+    document.getElementById('prev').onclick = ()=> showImage(current-1);
+    document.getElementById('next').onclick = ()=> showImage(current+1);
+
+    window.onkeydown = e=>{
+      if(e.key==='ArrowLeft') showImage(current-1);
+      if(e.key==='ArrowRight') showImage(current+1);
+    }
+
+    document.getElementById('videosBtn').onclick = ()=> window.location.href='videos.html';
+
+    // 🎶 Iniciar música al primer clic (evita bloqueo de autoplay)
+    const music = document.getElementById('bgMusic');
+    let musicStarted = false;
+    document.addEventListener('click', () => {
+      if (!musicStarted) {
+        music.play().catch(err => console.log('Autoplay bloqueado:', err));
+        musicStarted = true;
+      }
+    });
+  </script>
+</body>
+</html>
